@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tours & Attractions | Samui Paradise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b5ed7;
+  --secondary:#f59e0b;
+  --bg:#f4f8fb;
+  --text:#1f2937;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* ================= HEADER ================= */
+header{
+  background:
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c4') center/cover no-repeat;
+  color:#fff;
+  padding-bottom:80px;
+}
+
+/* ===== GLASS NAV ===== */
+nav{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 5%;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.25);
+}
+
+nav h1{
+  font-size:26px;
+  font-weight:700;
+  color:#fff;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  padding:6px 10px;
+  border-radius:6px;
+  transition:.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+  background:rgba(255,255,255,.25);
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:70px 5% 0;
+}
+.hero h2{
+  font-size:38px;
+  font-weight:700;
+  margin-bottom:10px;
+}
+.hero p{
+  font-size:18px;
+  opacity:.95;
+}
+
+/* ================= CONTENT ================= */
+section{padding:60px 5%}
+h3{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:40px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:28px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.1);
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-6px);
+}
+
+.card img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+}
+
+.card .content{
+  padding:22px;
+}
+.card h4{
+  font-size:22px;
+  margin-bottom:10px;
+}
+.card p{
+  margin-bottom:8px;
+  line-height:1.55;
+}
+.price{
+  font-weight:600;
+  color:var(--primary);
+  margin-bottom:10px;
+}
+
+.btn{
+  display:inline-block;
+  background:var(--secondary);
+  color:#fff;
+  padding:10px 16px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#0f172a;
+  color:#fff;
+  text-align:center;
+  padding:25px;
+}
+footer a{
+  color:#93c5fd;
+  text-decoration:none;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav ul{gap:12px}
+  .hero h2{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <h1>Samui Paradise</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="results.html">Hotels</a></li>
+      <li><a href="#" class="active">Tours</a></li>
+      <li><a href="auth.html">Sign In</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h2>Top Tours & Attractions in Koh Samui</h2>
+    <p>Discover natural wonders, cultural landmarks & unforgettable experiences</p>
+  </div>
+</header>
+
+<section>
+  <h3>Best Things to Do in Koh Samui</h3>
+
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://www.estate-samui-properties.com/wp-content/uploads/2025/05/golden-big-buddha-koh-samui.jpg">
+      <div class="content">
+        <h4>Big Buddha Temple</h4>
+        <p>Iconic 12-meter golden Buddha statue and sacred landmark.</p>
+        <p class="price">Free entry</p>
+        <a href="#" class="btn">Tour Details</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1563047028-ea161246e241">
+      <div class="content">
+        <h4>Wat Plai Laem</h4>
+        <p>Colorful Buddhist temple featuring Guanyin and Laughing Buddha.</p>
+        <p class="price">Free entry</p>
+        <a href="#" class="btn">Tour Details</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9">
+      <div class="content">
+        <h4>Na Muang Waterfalls</h4>
+        <p>Refreshing jungle waterfalls perfect for swimming.</p>
+        <p class="price">~20 THB</p>
+        <a href="#" class="btn">Tour Details</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1543936595-df5b6b3de21a">
+      <div class="content">
+        <h4>Fisherman’s Village</h4>
+        <p>Historic village with beach restaurants and night markets.</p>
+        <p class="price">Free entry</p>
+        <a href="#" class="btn">Tour Details</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+      <div class="content">
+        <h4>Ang Thong Marine Park</h4>
+        <p>Island hopping, snorkeling, kayaking adventure.</p>
+        <p class="price">฿1,200 – ฿2,500+</p>
+        <a href="#" class="btn">Tour Details</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542463789-02e5ad4b4b18">
+      <div class="content">
+        <h4>Secret Buddha Garden</h4>
+        <p>Hidden hilltop sculpture garden surrounded by jungle.</p>
+        <p class="price">~80 THB</p>
+        <a href="#" class="btn">Tour Details</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Samui Paradise | <a href="index.html">Back to Home</a></p>
+</footer>
+
+</body>
+</html>

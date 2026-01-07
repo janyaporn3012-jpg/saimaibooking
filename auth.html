@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Access | Samui Paradise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b5ed7;
+  --secondary:#f59e0b;
+  --bg:#f4f8fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover no-repeat;
+  padding:20px 5%;
+  color:#fff;
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav h1{font-size:26px;font-weight:700}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+}
+nav ul li a.active{
+  border-bottom:2px solid var(--secondary);
+  padding-bottom:4px;
+}
+
+/* AUTH CONTAINER */
+.auth-container{
+  max-width:900px;
+  margin:60px auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  padding:0 20px;
+}
+
+.auth-box{
+  background:#fff;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+.auth-box h2{
+  margin-bottom:20px;
+  font-size:22px;
+}
+.auth-box input{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #ddd;
+  border-radius:8px;
+}
+.btn{
+  width:100%;
+  padding:12px;
+  background:var(--secondary);
+  border:none;
+  color:#fff;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.note{
+  margin-top:10px;
+  font-size:14px;
+  color:#555;
+}
+
+/* FOOTER */
+footer{
+  background:#0f172a;
+  color:#fff;
+  text-align:center;
+  padding:25px;
+  margin-top:80px;
+}
+
+@media(max-width:768px){
+  .auth-container{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <h1>Samui Paradise</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="results.html">Hotels</a></li>
+      <li><a href="#">Tours</a></li>
+     <li id="authLink">
+  <a href="auth.html">Sign In</a>
+</li>
+    </ul>
+  </nav>
+</header>
+
+<!-- AUTH FORMS -->
+<div class="auth-container">
+
+  <!-- REGISTER -->
+  <div class="auth-box">
+    <h2>Create Account</h2>
+    <input type="text" id="regName" placeholder="Full Name">
+    <input type="email" id="regEmail" placeholder="Email Address">
+    <input type="password" id="regPass" placeholder="Password">
+    <button class="btn" onclick="register()">Register</button>
+    <p class="note">Become a member to book hotels and get exclusive deals.</p>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="auth-box">
+    <h2>Member Sign In</h2>
+    <input type="email" id="loginEmail" placeholder="Email Address">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button class="btn" onclick="login()">Sign In</button>
+    <p class="note">Already a member? Access your bookings.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 Samui Paradise. All rights reserved.</p>
+</footer>
+
+<!-- AUTH SCRIPT -->
+<script>
+function register(){
+  const name = document.getElementById("regName").value;
+  const email = document.getElementById("regEmail").value;
+  const pass = document.getElementById("regPass").value;
+
+  if(!name || !email || !pass){
+    alert("Please complete all fields");
+    return;
+  }
+
+  const member = {
+    name: name,
+    email: email,
+    password: pass,
+    memberId: "SP-" + Math.floor(100000 + Math.random() * 900000)
+  };
+
+  localStorage.setItem("member", JSON.stringify(member));
+  localStorage.setItem("loggedIn", "true");
+
+  alert(
+    "Account created successfully!\n\n" +
+    "Welcome, " + member.name + "\n" +
+    "Member ID: " + member.memberId
+  );
+
+  window.location.href = "index.html";
+}
+
+function login(){
+  const email = document.getElementById("loginEmail").value;
+  const pass = document.getElementById("loginPass").value;
+
+  const member = JSON.parse(localStorage.getItem("member"));
+
+  if(!member){
+    alert("No account found. Please create an account first.");
+    return;
+  }
+
+  if(member.email === email && member.password === pass){
+    localStorage.setItem("loggedIn", "true");
+    window.location.href = "index.html";
+  } else {
+    alert("Incorrect email or password");
+  }
+}
+</script>
+
+</body>
+</html>

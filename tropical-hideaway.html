@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tropical Hideaway | Samui Paradise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b5ed7;
+  --secondary:#f59e0b;
+  --bg:#f4f8fb;
+  --text:#1f2937;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header{
+  background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+  url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80')
+  center/cover no-repeat;
+  color:#fff;
+  padding:90px 5%;
+}
+
+header h1{font-size:44px;font-weight:700}
+header p{font-size:18px;margin-top:10px;max-width:650px}
+
+section{padding:60px 5%}
+
+.back{
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:500;
+  display:inline-block;
+  margin-bottom:25px;
+}
+
+h2{
+  font-size:30px;
+  margin-bottom:25px;
+}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:22px;
+}
+.gallery img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+  transition:transform .4s ease;
+}
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* Features */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+.feature{
+  background:var(--card);
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  font-size:16px;
+}
+
+/* Pricing */
+.pricing{
+  background:var(--card);
+  padding:35px;
+  border-radius:18px;
+  max-width:650px;
+  box-shadow:0 15px 30px rgba(0,0,0,.12);
+}
+.pricing h3{font-size:24px}
+.price{
+  font-size:32px;
+  color:var(--primary);
+  font-weight:700;
+  margin:10px 0;
+}
+.pricing ul{
+  margin:20px 0;
+  padding-left:18px;
+}
+.pricing li{margin-bottom:8px}
+
+.btn{
+  background:var(--secondary);
+  color:#fff;
+  border:none;
+  padding:14px 26px;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+
+footer{
+  background:#0f172a;
+  color:#fff;
+  text-align:center;
+  padding:30px;
+}
+footer a{
+  color:#93c5fd;
+  text-decoration:none;
+  margin:0 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Tropical Hideaway</h1>
+  <p>
+    A peaceful island retreat surrounded by lush gardens, perfect for couples
+    and travelers seeking relaxation and comfort in Koh Samui.
+  </p>
+</header>
+
+<section>
+  <a href="index.html" class="back">← Back to Hotels</a>
+
+  <h2>Photo Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" alt="Tropical Hideaway Exterior">
+    <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80" alt="Garden View Room">
+    <img src="https://cdn.pixabay.com/photo/2017/06/04/23/17/lighthouse-2372461_1280.jpg">
+  </div>
+</section>
+
+<section>
+  <h2>Features & Amenities</h2>
+  <div class="features">
+    <div class="feature">🌴 Lush Tropical Garden Setting</div>
+    <div class="feature">🏊 Outdoor Swimming Pool</div>
+    <div class="feature">🍳 Complimentary Breakfast</div>
+    <div class="feature">📶 Free Wi-Fi in All Areas</div>
+    <div class="feature">🚲 Scooter & Bicycle Rental</div>
+    <div class="feature">🧘 Yoga & Relaxation Area</div>
+    <div class="feature">🛎️ Friendly Concierge Service</div>
+    <div class="feature">🧼 Daily Housekeeping</div>
+  </div>
+</section>
+
+<section>
+  <h2>Room Pricing</h2>
+  <div class="pricing">
+    <h3>Standard Garden View Room</h3>
+    <p class="price">$95 / night</p>
+    <ul>
+      <li>Breakfast included</li>
+      <li>Free cancellation</li>
+      <li>No prepayment required</li>
+      <li>Ideal for couples</li>
+    </ul>
+    <a href="tropical-hideaway-booking.html" class="btn">Book This Room</a>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <a href="#">About Us</a> |
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a>
+  </p>
+  <p>© 2025 Samui Paradise Hotel. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

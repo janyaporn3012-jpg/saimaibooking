@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tropical Hideaway | Secure Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:Poppins}
+body{
+  margin:0;
+  background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') center/cover fixed;
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  padding:20px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header nav a{
+  color:#fff;
+  margin-left:20px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+/* GLASS CONTAINER */
+.glass{
+  max-width:1200px;
+  margin:50px auto;
+  padding:30px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(14px);
+  border-radius:20px;
+}
+
+/* HORIZONTAL FORM */
+.form-horizontal{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:30px;
+}
+
+/* SECTIONS */
+.section{
+  background:rgba(255,255,255,0.18);
+  padding:20px;
+  border-radius:16px;
+}
+
+/* INPUTS */
+input,select{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  margin-bottom:12px;
+}
+
+/* PAYMENT OPTION (NO RADIO) */
+.payment-option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  margin-bottom:10px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.18);
+  cursor:pointer;
+  transition:.25s;
+}
+.payment-option:hover{
+  background:rgba(255,255,255,0.3);
+}
+.payment-option.active{
+  outline:2px solid #f59e0b;
+  background:rgba(245,158,11,0.25);
+}
+.payment-option span{
+  font-size:18px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+/* PAYMENT BOX */
+.payment-box{
+  display:none;
+  background:rgba(255,255,255,.22);
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+/* SUMMARY */
+.summary{
+  text-align:left;
+  font-size:18px;
+  font-weight:600;
+  margin:15px 0;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:14px;
+  background:#f59e0b;
+  border:none;
+  border-radius:12px;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .form-horizontal{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Tropical Hideaway</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="results.html">Hotels</a>
+    <a href="tours.html">Tours</a>
+    <li id="authLink">
+  <a href="auth.html">Sign In</a>
+</li>
+  </nav>
+</header>
+
+<div class="glass">
+<h2 style="text-align:center;margin-bottom:25px">Secure Booking</h2>
+
+<div class="form-horizontal">
+
+<!-- LEFT COLUMN -->
+<div class="section">
+  <h3>Guest & Room Details</h3>
+
+  <input placeholder="Full Name">
+  <input placeholder="Email Address">
+
+  <label>Check-in</label>
+  <input type="date" id="checkin">
+
+  <label>Check-out</label>
+  <input type="date" id="checkout">
+
+  <select id="room" onchange="updateRoom()">
+    <option value="">Select Room</option>
+    <option value="150">Deluxe Ocean View – $150/night</option>
+    <option value="220">Premium Ocean Suite – $220/night</option>
+    <option value="350">Luxury Pool Villa – $350/night</option>
+  </select>
+
+  <input id="amenities" readonly placeholder="Room Amenities">
+</div>
+
+<!-- RIGHT COLUMN -->
+<div class="section">
+  <h3>Payment & Summary</h3>
+
+  <div class="payment-option" onclick="selectPayment('card',this)">
+    <span>💳 Credit Card</span>
+  </div>
+  <div id="card" class="payment-box">
+    <input placeholder="Card Number">
+    <input placeholder="Expiry Date">
+    <input placeholder="CVV">
+  </div>
+
+  <div class="payment-option" onclick="selectPayment('paypal',this)">
+    <span>🅿️ PayPal</span>
+  </div>
+  <div id="paypal" class="payment-box">
+    <input placeholder="PayPal Email">
+  </div>
+
+  <div class="payment-option" onclick="selectPayment('bank',this)">
+    <span>🏦 Bank Transfer</span>
+  </div>
+  <div id="bank" class="payment-box">
+    <p><strong>Bank:</strong> Samui International Bank</p>
+    <p><strong>Account Name:</strong> Luxury Ocean Resort</p>
+    <p><strong>Account No:</strong> 123-456-7890</p>
+    <p><strong>SWIFT:</strong> SIBTHBK</p>
+  </div>
+
+  <div class="summary" id="total">Total: $0</div>
+
+  <button onclick="confirmBooking()">Confirm Booking</button>
+</div>
+
+</div>
+</div>
+
+<script>
+function selectPayment(id,el){
+  document.querySelectorAll('.payment-box').forEach(b=>b.style.display="none");
+  document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('active'));
+
+  document.getElementById(id).style.display="block";
+  el.classList.add('active');
+}
+
+function updateRoom(){
+  if(room.value==150) amenities.value="Balcony, Ocean View, King Bed, Breakfast";
+  if(room.value==220) amenities.value="Suite, Living Area, Luxury Bathroom, Sea View";
+  if(room.value==350) amenities.value="Private Pool, Beachfront, Butler Service";
+  calculate();
+}
+
+function calculate(){
+  if(checkin.value && checkout.value && room.value){
+    const nights=(new Date(checkout.value)-new Date(checkin.value))/(1000*60*60*24);
+    if(nights>0) total.innerText="Total: $"+(nights*room.value);
+  }
+}
+checkin.onchange=calculate;
+checkout.onchange=calculate;
+
+function confirmBooking(){
+  const data={
+    invoice:"INV-"+Math.floor(Math.random()*900000),
+    date:new Date().toLocaleDateString(),
+    name:document.querySelector('input[placeholder="Full Name"]').value,
+    email:document.querySelector('input[placeholder="Email Address"]').value,
+    room:room.options[room.selectedIndex].text,
+    checkin:checkin.value,
+    checkout:checkout.value,
+    total:total.innerText
+  };
+  localStorage.setItem("bookingData",JSON.stringify(data));
+  window.location.href="tropical-hideaway-invoice.html";
+}
+</script>
+<script>
+const loggedIn = localStorage.getItem("loggedIn");
+const member = JSON.parse(localStorage.getItem("member"));
+const authLink = document.getElementById("authLink");
+
+if (loggedIn === "true" && member) {
+  authLink.innerHTML = `
+    <span style="color:#f59e0b;font-weight:600;">
+      Welcome, ${member.name}
+    </span>
+    <a href="#" onclick="logout()" style="margin-left:15px;color:#fff;">
+      Logout
+    </a>
+  `;
+}
+
+function logout() {
+  localStorage.removeItem("loggedIn");
+  window.location.href = "index.html";
+}
+</script>
+</body>
+</html>

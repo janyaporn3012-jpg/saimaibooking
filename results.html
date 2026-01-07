@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Samui Paradise | Results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") center/cover fixed no-repeat;
+}
+
+/* GLASS HEADER */
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.18);
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header strong{color:#fff;font-size:22px}
+nav a{
+  margin-right:14px;
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* CONTROLS */
+.controls{
+  padding:20px 5%;
+  color:#fff;
+  font-weight:600;
+}
+select{
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  margin-left:10px;
+}
+
+/* MAP */
+.map{
+  width:90%;
+  height:320px;
+  margin:20px auto;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)
+}
+
+/* HOTELS */
+section{padding:30px 5%}
+.hotel{
+  background:#fff;
+  border-radius:16px;
+  display:grid;
+  grid-template-columns:220px 1fr 180px;
+  gap:20px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15)
+}
+.hotel img{
+  width:100%;
+  height:150px;
+  border-radius:12px;
+  object-fit:cover
+}
+.rating{
+  background:#0b5ed7;
+  color:#fff;
+  padding:6px 12px;
+  border-radius:8px;
+  font-weight:600;
+}
+.price{
+  font-size:22px;
+  font-weight:700;
+  color:#0b5ed7
+}
+.avail{color:green;font-weight:600}
+a.btn{
+  display:block;
+  background:#f59e0b;
+  color:#fff;
+  text-decoration:none;
+  text-align:center;
+  padding:12px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  background:#0b1b2b;
+  color:#fff;
+  padding:40px 5%;
+  margin-top:40px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+footer a{color:#fff;text-decoration:none;opacity:.8}
+footer a:hover{opacity:1}
+.footer-bottom{text-align:center;margin-top:20px;opacity:.7}
+
+@media(max-width:900px){
+  .hotel{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>Samui Paradise</strong>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#">Hotels</a>
+    <a href="tours.html">Tours</a>
+    <a href="#">Flights</a>
+    <a href="#">Flight + Hotel</a>
+    <a href="#">Car Rentals</a>
+    <a href="#">Attractions</a>
+    <a href="#">Restaurants</a>
+  </nav>
+</header>
+
+<div class="controls">
+  <span id="dateInfo"></span>
+
+  <label>
+    Language:
+    <select onchange="setLang(this.value)">
+      <option value="en">English</option>
+      <option value="th">ไทย</option>
+    </select>
+  </label>
+
+  <label>
+    Currency:
+    <select onchange="setCurrency(this.value)">
+      <option value="USD">USD</option>
+      <option value="THB">THB</option>
+    </select>
+  </label>
+</div>
+
+<!-- MAP -->
+<div class="map">
+  <iframe src="https://www.google.com/maps?q=Koh+Samui&output=embed"
+          width="100%" height="100%" loading="lazy"></iframe>
+</div>
+
+<section id="hotelList"></section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Samui Paradise</h3>
+      <p>Your trusted booking platform in Koh Samui.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <p><a href="#">Hotels</a></p>
+      <p><a href="#">Flights</a></p>
+      <p><a href="tours.html">Tours</a></p>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <p><a href="#">Help Center</a></p>
+      <p><a href="#">Contact</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Samui Paradise</div>
+</footer>
+
+<script>
+let lang="en", currency="USD";
+const rate=35;
+
+/*
+name, price, rating, rooms, imageID, link
+*/
+const hotels=[
+ ["Luxury Ocean Resort",150,"9.4",5,"photo-1505691938895-1758d7feb511","luxury-ocean-resort.html"],
+ ["Tropical Hideaway",95,"8.8",3,"photo-1566073771259-6a8506099945","tropical-hideaway.html"],
+ ["Sunset Beach Hotel",120,"9.1",2,"photo-1501785888041-af3ef285b470","sunset-beach-hotel.html"],
+ ["Emerald Lagoon Hotel",90,"8.4",6,"photo-1522708323590-d24dbb6b0267","#"],
+ ["Paradise Palm Resort",140,"8.9",3,"photo-1542314831-068cd1dbfeeb","#"],
+ ["Coral Reef Inn",85,"8.2",7,"photo-1571896349842-33c89424de2d","#"],
+ ["Island Pearl Hotel",105,"8.5",4,"photo-1500530855697-b586d89ba3ee","#"]
+];
+
+function renderHotels(){
+  hotelList.innerHTML="";
+  hotels.forEach(h=>{
+    const price = currency==="USD"?`$${h[1]}`:`฿${h[1]*rate}`;
+    hotelList.innerHTML+=`
+    <div class="hotel">
+      <img src="https://images.unsplash.com/${h[4]}">
+      <div>
+        <h3>${lang==="en"?h[0]:"โรงแรม "+h[0]}</h3>
+        <span class="rating">${h[2]}</span>
+        <p class="avail">✔ ${lang==="en"?"Rooms available":"ห้องว่าง"}: ${h[3]}</p>
+      </div>
+      <div>
+        <div class="price">${price} / ${lang==="en"?"night":"คืน"}</div>
+        <a class="btn" href="${h[5]}">${lang==="en"?"See Availability":"ดูห้องว่าง"}</a>
+      </div>
+    </div>`;
+  });
+}
+
+function setLang(l){lang=l;renderHotels()}
+function setCurrency(c){currency=c;renderHotels()}
+
+const p=new URLSearchParams(location.search);
+dateInfo.textContent=`${p.get("checkin")||""} → ${p.get("checkout")||""}`;
+
+renderHotels();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Samui Paradise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0b5ed7;
+  --secondary:#f59e0b;
+  --bg:#f4f8fb;
+  --text:#1f2937;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text)}
+
+header{
+  background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+  url('https://images.unsplash.com/photo-1526779259212-939e64788e3c') center/cover no-repeat;
+  color:#fff;
+  padding:30px 5% 60px;
+}
+
+nav{display:flex;justify-content:space-between;align-items:center}
+nav ul{list-style:none;display:flex;gap:20px}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+
+section{padding:60px 5%}
+h2{text-align:center;margin-bottom:30px}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#fff;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.card img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  margin-bottom:10px;
+}
+
+button{
+  background:var(--secondary);
+  color:#fff;
+  border:none;
+  padding:10px;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.hidden{display:none}
+
+/* PAYMENT */
+.payment-options{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.payment-option{
+  border:2px solid #ddd;
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:600;
+  background:#fafafa;
+}
+
+.payment-option.active{
+  border-color:var(--secondary);
+  background:#fff7e6;
+}
+
+.payment-box{
+  border:1px solid #ddd;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+
+.chatbox{
+  height:220px;
+  overflow-y:auto;
+  border:1px solid #ddd;
+  border-radius:10px;
+  padding:10px;
+  background:#fafafa;
+  margin-bottom:8px;
+}
+
+.invoice{
+  border:2px dashed #ccc;
+  padding:15px;
+  margin-top:15px;
+}
+
+footer{
+  background:#0f172a;
+  color:#fff;
+  text-align:center;
+  padding:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <h1>Samui Paradise</h1>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="results.html">Hotels</a></li>
+    <li><a href="tours.html">Tours</a></li>
+    <li><a href="contactus.html">Contact Us</a></li>
+<li id="authLink">
+  <a href="auth.html">Sign In</a>
+  </ul>
+</nav>
+</header>
+
+<!-- CONTACT US -->
+<section>
+<h2>Contact Us</h2>
+<div class="container">
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+  <p><strong>Address:</strong> Koh Samui, Thailand</p>
+  <p><strong>Email:</strong> support@samui-paradise.com</p>
+  <p><strong>Phone:</strong> +66 77 123 456</p>
+  <p><strong>Support Hours:</strong> 8:00 AM to 10:00 PM (Daily)</p>
+</div>
+
+<div class="card">
+  <img src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980">
+  <h3>Message Us</h3>
+  <input placeholder="Your Name">
+  <input placeholder="Your Email">
+  <textarea rows="3" placeholder="Your Message"></textarea>
+  <button>Send Message</button>
+</div>
+
+</div>
+</section>
+
+<!-- MEMBERSHIP + CHATBOT -->
+<section>
+<h2>Membership & Chat Support</h2>
+<div class="container">
+
+<!-- MEMBERSHIP -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d">
+<h3>Register & Pay</h3>
+
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Create Password">
+
+<select id="membership">
+  <option value="" disabled selected>Select Membership</option>
+  <option value="Standard|0">Standard - Free</option>
+  <option value="Premium|49">Premium - $49 / year</option>
+  <option value="VIP|99">VIP - $99 / year</option>
+</select>
+
+<p><strong>Select Payment Method</strong></p>
+<div class="payment-options">
+  <div class="payment-option" onclick="selectPayment('Visa', this)">Visa</div>
+  <div class="payment-option" onclick="selectPayment('PayPal', this)">PayPal</div>
+  <div class="payment-option" onclick="selectPayment('Bank Transfer', this)">Bank Transfer</div>
+</div>
+
+<div id="Visa" class="payment-box hidden">
+  <input placeholder="Card Number">
+  <input placeholder="Expiry Date">
+  <input placeholder="CVV">
+</div>
+
+<div id="PayPal" class="payment-box hidden">
+  <input placeholder="PayPal Email">
+</div>
+
+<div id="Bank Transfer" class="payment-box hidden">
+  <input placeholder="Bank Name">
+  <input placeholder="Account Number">
+</div>
+
+<button onclick="register()">Register & Pay</button>
+<div id="invoice" class="invoice hidden"></div>
+</div>
+
+<!-- CHATBOT -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1587560699334-cc4ff634909a">
+<h3>Chatbot Support</h3>
+<div class="chatbox" id="chatbox"></div>
+<input id="userInput" placeholder="Ask a question and press Enter">
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2025 Samui Paradise. All Rights Reserved.</p>
+</footer>
+
+<script>
+let selectedPayment="";
+let savedUser={};
+
+function selectPayment(method, el){
+  selectedPayment=method;
+  document.querySelectorAll(".payment-option").forEach(p=>p.classList.remove("active"));
+  el.classList.add("active");
+
+  ["Visa","PayPal","Bank Transfer"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById(method).classList.remove("hidden");
+}
+
+function register(){
+  const name=document.getElementById("name").value;
+  const email=document.getElementById("email").value;
+  const password=document.getElementById("password").value;
+  const membership=document.getElementById("membership").value;
+
+  if(!name||!email||!password||!membership||!selectedPayment){
+    alert("Please complete all fields");
+    return;
+  }
+
+  const [type,price]=membership.split("|");
+  savedUser={email,password};
+
+  document.getElementById("invoice").innerHTML=`
+    <h4>Invoice Receipt</h4>
+    <p><strong>Name:</strong> ${name}</p>
+    <p><strong>Email:</strong> ${email}</p>
+    <p><strong>Membership:</strong> ${type}</p>
+    <p><strong>Total:</strong> $${price}</p>
+    <p><strong>Payment Method:</strong> ${selectedPayment}</p>
+    <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+  `;
+  document.getElementById("invoice").classList.remove("hidden");
+}
+
+document.getElementById("userInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    const q=e.target.value;
+    if(!q)return;
+    chatbox.innerHTML+=`<p><strong>You:</strong> ${q}</p>`;
+    chatbox.innerHTML+=`<p><strong>Bot:</strong> Please contact support for assistance.</p>`;
+    e.target.value="";
+    chatbox.scrollTop=chatbox.scrollHeight;
+  }
+});
+</script>
+<script>
+const loggedIn = localStorage.getItem("loggedIn");
+const member = JSON.parse(localStorage.getItem("member"));
+const authLink = document.getElementById("authLink");
+
+if(loggedIn === "true" && member){
+  authLink.innerHTML = `
+    <span style="color:#f59e0b;font-weight:600;">
+      Welcome, ${member.name}
+    </span>
+    <a href="#" onclick="logout()" style="margin-left:15px;color:#fff;">
+      Logout
+    </a>
+  `;
+}
+
+function logout(){
+  localStorage.removeItem("loggedIn");
+  location.reload();
+}
+</script>
+
+</body>
+</html>
